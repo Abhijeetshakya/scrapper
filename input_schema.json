@@ -1,0 +1,75 @@
+{
+  "title": "LinkedIn Jobs Scraper",
+  "description": "Scrape LinkedIn job listings based on search criteria. Optimized for speed and avoiding detection.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "string",
+      "description": "Job search keywords, e.g. 'software engineer'",
+      "editor": "textfield",
+      "prefill": "software engineer"
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "Job location, e.g. 'San Francisco Bay Area'",
+      "editor": "textfield",
+      "prefill": "San Francisco, CA"
+    },
+    "datePosted": {
+      "title": "Date Posted",
+      "type": "string",
+      "enum": ["any", "month", "week", "day"],
+      "default": "any",
+      "description": "Filter jobs by recency"
+    },
+    "experienceLevel": {
+      "title": "Experience Level",
+      "type": "string",
+      "enum": ["any", "internship", "entry", "associate", "mid-senior", "director", "executive"],
+      "default": "any",
+      "description": "Filter by experience level"
+    },
+    "employmentType": {
+      "title": "Employment Type",
+      "type": "string",
+      "enum": ["any", "full-time", "part-time", "contract", "temporary", "internship"],
+      "default": "any",
+      "description": "Filter by employment type"
+    },
+    "remote": {
+      "title": "Remote",
+      "type": "string",
+      "enum": ["any", "on-site", "remote", "hybrid"],
+      "default": "any",
+      "description": "Filter by remote work arrangement"
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum number of jobs to scrape per run",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "incrementalMode": {
+      "title": "Incremental Mode",
+      "type": "boolean",
+      "description": "Skip previously-seen jobs using cached job IDs and content hashes",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Proxy settings (defaults to Apify Residential proxy group)",
+      "editor": "proxy",
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": ["RESIDENTIAL"]
+      }
+    }
+  },
+  "required": ["keywords"]
+}
